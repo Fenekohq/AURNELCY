@@ -12,8 +12,8 @@
     
     border-top: 1px solid;
     border-bottom: 1px solid;
-    background: var (--bg-color);
-    color: var (--text-color);
+    background: var(--bg-color);
+    color: var(--text-color);
     overflow:hidden;
     font-family:Inter,system-ui,Arial,sans-serif;
   }
@@ -22,8 +22,8 @@
     align-items:center;
     gap:.5rem;
     padding:.6rem .8rem;
-    background: var (--bg-color);
-    color: var (--text-color); 
+    background: var(--bg-color);
+    color: var(--text-color); 
     border-bottom: 1px solid;
     flex-shrink: 0; 
   }

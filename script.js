@@ -1,9 +1,3 @@
-//service-worker
-
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./service-worker.js');
-}
-
 //Blur Summary on RING
 
 document.addEventListener('DOMContentLoaded', function () {

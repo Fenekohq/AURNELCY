@@ -141,6 +141,7 @@ window.addEventListener('load', function () {
   appendClone('arti6', 'arti66');
   appendClone('hier1', 'hier11');
   appendClone('hier2', 'hier22');
+  appendClone('hier3', 'hier33');
   appendClone('cale1', 'cale11');
   appendClone('cale2', 'cale22');
   appendClone('matr0', 'matr00');
@@ -158,6 +159,7 @@ window.addEventListener('load', function () {
     'arti66',
     'hier11',
     'hier22',
+    'hier33',
     'cale11',
     'cale22',
     'matr00',

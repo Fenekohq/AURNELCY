@@ -227,7 +227,7 @@ const vocabularyData = [
     description: "「」",
     etymology: "laus(latin) = éloge, blâme, gloire",
     pronunce: "Féminin /lwɑ̃ʒ/ ou /lu.ɑ̃ʒ/",
-    version: "Louanges, Chant, Chants, Champ, Champs, Chorale, Chorales, Dialecte, Dialectes"
+    version: "Louanges, Laud, Chant, Chants, Champ, Champs, Chorale, Chorales, Dialecte, Dialectes"
   },
   {
     term: "Laurier",
@@ -238,7 +238,7 @@ const vocabularyData = [
     description: "『』",
     etymology: "laurus(latin) = laurier",
     pronunce: "Masculin /lɔ.ʁje/ ou /lo.ʁje/",
-    version: "Lauriers, Château, Châteaux, Cachot, Cachots, Chapelle, Chapelles, Donjon, Donjons"
+    version: "Lauriers, Laurel, Château, Châteaux, Cachot, Cachots, Chapelle, Chapelles, Donjon, Donjons"
   },
   {
     term: "Capsule",
@@ -391,13 +391,13 @@ const vocabularyData = [
     simplified: "PlusPlus",
     implication: "Instructrice régulatrice de la sensation vivante expérientielle.",
     example: "L'amitié en soi et chez les autres a un sens qui transcende les problématiques, ce serait parfait.",
+    etymology: "(aurnelcyen)Tellurien Ère Là",
     description: "Terla est représenté en anneau pendentif.",
     pronunce: "/tɛʁ.la/",
     synonym: "Jonction, Stabilité, Composition, Conteneur, Concentration",
     quote: "Le lien maintien sans se serrer trop fort ni se lâcher la pression des composantes, de quoi trouver le juste milieu.",
     meme: "On change, mais on garde le lien!",
     version: "Terla",
-    etymologie: "(aurnelcyen)Tellurien Ère Là",
   },
   {
     term: "Monom&Polyp",
@@ -1279,7 +1279,6 @@ const vocabularyData = [
     implication: "Comment puis-je te le dire ?",
     example: "Chercher à expliquer à quelqu'un ce qu'on ressent et réaliser que chaque tentative est d'une futilité innommable",
     etymology: "aïe(ancien français) = aide, ahi(ancien français) = douleur/surprise",
-    etymology: "Inanité critique Ha",
     pronunce: "/kʁit.a.i/",
     quote: "Nous ne possédons point la vie, nous sommes la vie ; et la vie n'est pas un segment, elle n'a aucune forme métrique.",
     meme: "Je sais ce que je ressens. L'expliquer, c'est autre chose.",
@@ -1949,7 +1948,6 @@ const vocabularyData = [
     definition: "sur.autour la Réalité DOMINO Ludique Plush.",
     school: "Mode de réalité saisi par surplomb, sous forme de jeu organisé, de sélection et de mise en scène du monde.",
     simplified: "Surplomb du réel ludique domino",
-    implication: "Le surplomb ludique n'est pas de la distance, c'est une autre façon d'être dedans.",
     implication: "[Sélection｜SylectiΩn]",
     example: "Se placer au-dessus de l'aire pour le voir comme un jeu dont on connaît les règles sans en être prisonnier",
     pronunce: "/ʁə.mi.nik/",
@@ -1963,7 +1961,6 @@ const vocabularyData = [
     definition: "dans.autour.sur la Réalité CoqUiNe DOMINO Mlush'Plush YgijfeV.",
     school: "Mode de réalité total qui combine la pluralité des points de vue dans une même composition.",
     simplified: "Composition depuis l'intérieur et l'extérieur",
-    implication: "Composer depuis les deux côtés simultanément, ni dedans ni dehors, mais les deux à la fois.",
     implication: "[Syllepse｜Syllæps]",
     example: "Composer avec le syllepse depuis l'intérieur et l'extérieur simultanément, ni tout à fait dedans ni tout à fait dehors",
     pronunce: "/ʒə.mi.nik/",

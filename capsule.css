@@ -128,3 +128,61 @@
   transform: scale(1.2);
   color: #ff4444;
 }
+
+.ideology-capsule {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.ideology-capsule h3 {
+  text-align: center;
+  margin: 24px 0 12px;
+}
+
+.ideology-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 0 auto 18px;
+  white-space: normal;
+}
+
+.ideology-table th,
+.ideology-table td {
+  border: 1px solid var(--text-color);
+  padding: 8px 10px;
+  vertical-align: top;
+  line-height: 1.35;
+}
+
+.ideology-table th {
+  text-align: center;
+  font-weight: bold;
+}
+
+.ideology-table th:nth-child(1),
+.ideology-table td:nth-child(1) {
+  width: 24%;
+}
+
+.ideology-table-disqualified th:nth-child(1),
+.ideology-table-disqualified td:nth-child(1) {
+  width: 28%;
+}
+
+@media (max-width: 700px) {
+  .ideology-capsule {
+    width: 90vw;
+  }
+
+  .ideology-table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .ideology-table th,
+  .ideology-table td {
+    min-width: 140px;
+  }
+}

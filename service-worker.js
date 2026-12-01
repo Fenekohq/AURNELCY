@@ -1,5 +1,6 @@
-const CACHE_NAME = 'aurnelcy-offline-v3';
+const CACHE_NAME = 'aurnelcy-offline-v4';
 const MERMAID_ASSET = 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js';
+const OFFLINE_READY_URL = './__aurnelcy_offline_ready';
 
 const CORE_ASSETS = [
   './',
@@ -80,12 +81,42 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    Promise.all([
-      caches.delete('aurnelcy-cache-v2'),
-      self.clients.claim(),
-    ]),
-  );
+  event.waitUntil((async () => {
+    let previouslyDownloaded = false;
+
+    for (const cacheName of await caches.keys()) {
+      if (cacheName.startsWith('aurnelcy-')) {
+        const oldCache = await caches.open(cacheName);
+        if (
+          await oldCache.match(OFFLINE_READY_URL)
+          || await oldCache.match('./feature/40mP feat. 初音ミク - トリノコシティ song.mp3')
+        ) {
+          previouslyDownloaded = true;
+        }
+      }
+    }
+
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(CORE_ASSETS);
+
+    if (previouslyDownloaded) {
+      for (const asset of OFFLINE_ASSETS) {
+        try {
+          await cache.add(asset);
+        } catch (error) {
+          console.error(`Impossible de mettre à jour le fichier hors ligne ${asset}`, error);
+        }
+      }
+    }
+
+    for (const cacheName of await caches.keys()) {
+      if (cacheName.startsWith('aurnelcy-') && cacheName !== CACHE_NAME) {
+        await caches.delete(cacheName);
+      }
+    }
+
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('message', (event) => {
@@ -126,6 +157,15 @@ self.addEventListener('message', (event) => {
         Array.from({ length: Math.min(4, OFFLINE_ASSETS.length) }, cacheNextAsset),
       );
 
+      if (failed.length === 0) {
+        await cache.put(
+          OFFLINE_READY_URL,
+          new Response(JSON.stringify({ ready: true, updatedAt: Date.now() }), {
+            headers: { 'Content-Type': 'application/json' },
+          }),
+        );
+      }
+
       port.postMessage({
         type: 'CACHE_COMPLETE',
         failed,
@@ -146,12 +186,17 @@ self.addEventListener('fetch', (event) => {
   if (requestUrl.origin !== self.location.origin && event.request.url !== MERMAID_ASSET) return;
 
   event.respondWith((async () => {
-    const cachedResponse = await caches.match(event.request);
-    if (cachedResponse) return cachedResponse;
-
     try {
-      return await fetch(event.request);
+      const networkResponse = await fetch(event.request);
+      if (networkResponse.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, networkResponse.clone());
+      }
+      return networkResponse;
     } catch (error) {
+      const cachedResponse = await caches.match(event.request);
+      if (cachedResponse) return cachedResponse;
+
       if (event.request.mode === 'navigate') {
         const offlinePage = await caches.match(new URL('./index.html', self.location.href));
         if (offlinePage) return offlinePage;

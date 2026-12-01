@@ -30,7 +30,7 @@
     },
     {
       question: "Y a t-il de l'Intelligence Artifiçiel dans le contenu ?",
-      answer: `Oui, il en contient et pour transparence je vais lister tout ce qui est fait par IA ou partiellement sous modifications, mais premièrement, à noter que il y a parfois certaines mini aides et Fenekohq avait commencé le coding pour unique raison ce projet comme objectif plus que le coding, il connaît au fur et à mesure le HTML, un peu de CSS mais pas vraiment de JavaScript qui est donc à admettre fait par IA sous son commandement donc, il est tout de même celui qui imagine et construit l'architecture. Ce qui est écrit par IA: Termes de la Nomenclature(définitions des catégories), Les Thesis (très partiel) Capacités exceptionnelles d'Homo sapiens/Points Faibles d'Homo Sapiens, Peurs Viscérales, Simone Weil Dysupie, Tableaux Conjugaisons des Verbes, Bourdieu Capital, 「Salvation」, Mills Élite du Pouvoir, Manipule, Société, 「OUROBOROS」(partiel), Système de Ponzi, 「Adulte」(partiel), Preuves Aursyliennes, Cinq Critères d'Adéquation.`
+      answer: `Oui, il en contient et pour transparence je vais lister tout ce qui est fait par IA ou partiellement sous modifications, mais premièrement, à noter que il y a parfois certaines mini aides et Fenekohq avait commencé le coding pour unique raison ce projet comme objectif plus que le coding, il connaît au fur et à mesure le HTML, un peu de CSS mais pas vraiment de JavaScript qui est donc à admettre fait par IA sous son commandement donc, il est tout de même celui qui imagine et construit l'architecture. Ce qui est écrit par IA: Termes de la Nomenclature(définitions des catégories), Les Thesis (très partiel) Capacités exceptionnelles d'Homo sapiens/Points Faibles d'Homo Sapiens, Peurs Viscérales, Hiérarchie Nuance, Simone Weil Dysupie, Tableaux Conjugaisons des Verbes, Bourdieu Capital, 「Salvation」, Mills Élite du Pouvoir, Manipule, Société, 「OUROBOROS」(partiel), Système de Ponzi, 「Adulte」(partiel), Preuves Aursyliennes, Cinq Critères d'Adéquation.`
     },
     {
       question: "Qui sont les 11 Aurnelcyens ?",
@@ -66,7 +66,7 @@
     },
     {
       question: "La PWA peut-elle fonctionner hors ligne ?",
-      answer: `Oui. Il est installable comme application sur mobile ou desktop et fonctionne sans connexion une fois téléchargé avec le bouton en haut à gauche [⬇].`
+      answer: `Oui. Il est installable comme application sur mobile ou desktop et fonctionne sans connexion une fois téléchargé avec le bouton en haut à gauche [⬇]. Si une ancienne version est déjà enregistrée, le navigateur vérifie automatiquement les mises à jour et télécharge les nouveaux fichiers en arrière-plan. Une fois téléchargé, le bouton devient [🗑] pour supprimer les fichiers hors ligne.`
     },
     {
       question: "AURNELCY se positionnez t-il stoïcien ?",
@@ -86,7 +86,7 @@
     },
     {
       question: "Quelle positionnement politique et idéologique pour AURNELCY ?",
-      answer: `On peut analyser aurnelcy rapidement comme anti-dogmatique, anti-autoritaire, anti-capitaliste, anarchiste, autonomiste, et aristocrate. Mais ces mots manquent de nuances et par exemple on parle ici d'aristocrate en tant qu'exigence personnelle. Par principe, l'auteur préfère cependant laisser l'histoire des idées aux penseurs intemporels, tout ce qui enrichie la pensée est bonne et je vous conseille d'accueillir les avantages et les défauts de cette biodiversité.`
+      answer: `On peut analyser aurnelcy rapidement comme anti-dogmatique, anti-autoritaire, anti-capitaliste, anarchiste, autonomiste, et aristocrate nietzschéen. Par principe, l'auteur préfère cependant laisser l'histoire des idées aux penseurs intemporels, tout ce qui enrichie la pensée est bonne et je vous conseille d'accueillir les avantages et les défauts de cette biodiversité pour vous faire un avis qui peut être tout à fait différent du positionnement d'aurnelcy.`
     },
     {
       question: "Aursyl vs Aurnelcy = manichéisme ?",
@@ -138,7 +138,7 @@
     },
     {
       question: "Pourquoi on ne parle pas de relations familliales avec qui a engendré qui ?",
-      answer: `La généalogie n'est pas un principe qui structure l'identité des personnages, les aurnelcyens sont des marginaux à cet ordre social et voir la chorale Velements pour leurs structures filiales.`
+      answer: `La généalogie n'est pas un principe qui structure l'identité des personnages, les aurnelcyens sont des marginaux à cet ordre social et voir la chorale「Cultura」pour leurs structures filiales.`
     },
   ];
 

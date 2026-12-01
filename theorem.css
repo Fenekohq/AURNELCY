@@ -1843,6 +1843,4 @@ html[data-theme='dark'] img[src*='feature/Awkward.png'] {
 .culture-comparison-table th:first-child,
 .culture-comparison-table td:first-child {
   width: 14%;
-  position: sticky;
-  left: 0;
 }

@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!container || !window.mountDictionarySelection) return;
   window.mountDictionarySelection(container, {
     group: {
-      terms: [{ term: 'Bledwoluzvi', rappel: true }, { term: 'Letricot', rappel: true }],
+      terms: [{ term: 'Blehdwoluzvi', rappel: true }, { term: 'Letricot', rappel: true }],
       className: 'definizer'
     },
     'InFeXcuse': {
