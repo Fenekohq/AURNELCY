@@ -140,6 +140,14 @@
       question: "Pourquoi on ne parle pas de relations familliales avec qui a engendré qui ?",
       answer: `La généalogie n'est pas un principe qui structure l'identité des personnages, les aurnelcyens sont des marginaux à cet ordre social et voir la chorale「Cultura」pour leurs structures filiales.`
     },
+    {
+      question: "Quelle est la signification du Kentron Aursylien ?",
+      answer: `Le Kentron Aursylien est un système de soustraction où les pouvoirs se jouent de la division des rôles, les verts sont soumis à être uniquement filtré par les bleus dans le grand impossible d'innover à l'encontre du gris.`
+    },
+    {
+      question: "L'eugénisme a été qualifié comme blacklisté dans la capsule Hiérarchie Nuance et pourtant l'aurnelcyen serait eugéniste ?",
+      answer: `L'eugénisme aurnelcyen assume un parti pris avec l'espèce humaine non dans sa totalité, car il ne tolère pas les cas avec une nature à faire du mal, même s'il s'agit d'une rareté statistique, il est légitime à discriminer pour ne pas détruire la bastion collectif. Il y a bien des modèles dans la diversité humaines qui sont non-souhaitables là où la préservation de la civilisation est plus importante que l'inclusion universelle, on s'attend à de la sanité pour les JooQooBoos et cela est non-négociable, on ne tolère pas tout les modes d'être et en particulier des hauts niveaux de dark triad.`
+    },
   ];
 
   function escapeHtml(value) {

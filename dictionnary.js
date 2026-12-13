@@ -1420,7 +1420,7 @@ const vocabularyData = [
     simplified: "Éruption Égayeuse d'Interpellations",
     implication: "La médiation questionne et importune le savoir, ni bon ni mauvais.",
     example: "La question d'un enfant qui déstabilise une certitude adulte sans mauvaise intention",
-    etymology: "eruptio(latin) = action de sortir brusquement, esgaier(ancien français) = se disperser/s'en aller au hasard/être vif/sauter de joie",
+    etymology: "eruptio(latin) = action de sortir brusquement, esgaier(ancien français) = se disperser/s'en aller au hasard/être vif/sauter de joie, interpellare(latin) = interrompre en parlant/adresser la parole brusquement/faire sommation",
     pronunce: "Féminin /e.ʁɥe.ʒe/",
     synonym: "eRUe, QQOQCCP, Congruence, Proportion, Médiation",
     parent: "ZooZaZe",
