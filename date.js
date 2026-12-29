@@ -37,7 +37,6 @@ const writingDates = {
     { "date": "06/06/2025", "title": "Fon:Rel:Inc & Scé;Syn;Cel" },
     { "date": "12/06/2025", "title": "PROjECT SSeCCu$" },
     { "date": "05/07/2025", "title": "Silhouette Lisante" },
-    { "date": "14/07/2025", "title": "Domaines" },
     { "date": "17/07/2025", "title": "Mana" },
     { "date": "05/08/2025", "title": "Chrono-Chroma" },
     { "date": "17/09/2025", "title": "Anti-Xenos" },

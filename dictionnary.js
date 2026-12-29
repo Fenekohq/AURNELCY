@@ -1889,7 +1889,7 @@ const vocabularyData = [
     parent: "Mlush'Plush",
     quote: "La friandise fugace est pleine et vide simultanément, c'est sa nature.",
     meme: "Je l'ai reçu, transformé, renvoyé. Qui m'envoie la suite ?",
-    version: "YfeV, LushYfeV"
+    version: "YfeV, YgijfeVie, LushYfeV"
   },
   {
     term: "白𝓒α𐌺心αট黒",
@@ -2065,16 +2065,6 @@ const vocabularyData = [
     version: "Elzel, l0l, Lezle"
   },
   {
-    term: "Domaines",
-    category: ["Lysrua", "Spherµ", "Codex", "Cueillette", "Museum", "Parc", "Citadel"],
-    definition: "Organigramme des disciplines SCARLET VIOLET et CYAN.",
-    simplified: "Organigramme des matières à trois branches",
-    implication: "Chaque discipline trouve sa couleur, aucune ne peut prétendre couvrir le spectre entier seule.",
-    etymology: "dominium(latin) = propriété/droit de propriété, dominus(latin) = maître de maison, seigneur, domus(latin) = maison",
-    pronunce: "Masculin /do.mɛn/",
-    version: "Domaine"
-  },
-  {
     term: "Opale",
     category: ["Lysrua", "Leqwa", "Phénotype", "Supervision", "Concepteur", "Trinité"],
     definition: "Impératif (fantômiquement non-impératif) de vie contenu dans chaque vie.",
@@ -2177,16 +2167,25 @@ const vocabularyData = [
     category: ["Mapnel", "Aursyl", "K0re", "Wacwe", "Capsule", "Spherµ", "Cueillette", "Museum", "Parc", "Citadel"],
     definition: "Rouge - Vert - Bleu - Blanc - Noir - Gris",
     school: "Répartition des rôles symboliques par six couleurs.",
-    pronunce: "/je.raʁ.ʃi kã.tʁo.njɛ̃/",
+    pronunce: "/kã.tʁo.njɛ̃/",
     synonym: "KTN",
     version: "Société/Civilisation Kentronienne"
   },
   {
+    term: "Hiérarchie Domaines (Fostrahienne)",
+    category: ["Lysrua", "Spherµ", "Fostrah", "Capsule", "Codex", "Cueillette"],
+    definition: "Organigramme des disciplines SCARLET VIOLET et CYAN.",
+    school: "Répartition des rôles symboliques par domaines drapés.",
+    etymology: "dominium(latin) = propriété/droit de propriété, dominus(latin) = maître de maison, seigneur, domus(latin) = maison",
+    pronunce: "Masculin /do.mɛn/",
+    version: "Domaine, Domaines"
+  },
+  {
     term: "Hiérarchie EtOu (Tohlienne)",
-    category: ["Lysrua", "K0re", "Tôhla", "Capsule", "Spherµ", "Supervision","Cipher"],
+    category: ["Lysrua", "Tôhla", "Capsule", "Spherµ", "Supervision","Cipher"],
     definition: "Vertical / Horizontal - Singulier / Pluriel - Intérieur / Extérieur - Concret / Abstrait - Compétitif / Coopératif - Uniforme / Diversifié - Permanence / Renouvellement - Rituel / Expérimental",
     school: "Répartition des adhésions entre contraires.",
-    pronunce: "/je.raʁ.ʃi e.u/",
+    pronunce: "/e.u/",
     synonym: "KTN",
     version: "EtOu"
   },

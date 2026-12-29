@@ -32,6 +32,7 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
         original: cell.dataset.original,
         index: cell.dataset.index,
         width: cell.dataset.width,
+        sourceRow: rowIndex,
       };
 
       for (let r = 0; r < rSpan; r++) {
@@ -54,6 +55,9 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
   const swappedTable = document.createElement('table');
   swappedTable.className = sourceTable.className;
   swappedTable.setAttribute('border', sourceTable.getAttribute('border') || '1');
+  swappedTable.style.width = sourceTable.style.width;
+  swappedTable.style.fontSize = sourceTable.style.fontSize;
+  swappedTable.style.tableLayout = sourceTable.style.tableLayout;
 
   for (let j = 0; j < (grid[0]?.length || 0); j++) {
     const tr = document.createElement('tr');
@@ -71,6 +75,7 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
           if (cellDataMap[i][j].original) newCell.dataset.original = cellDataMap[i][j].original;
           if (cellDataMap[i][j].index) newCell.dataset.index = cellDataMap[i][j].index;
           if (cellDataMap[i][j].width) newCell.dataset.width = cellDataMap[i][j].width;
+          newCell.dataset.sourceRow = cellDataMap[i][j].sourceRow;
         }
 
         tr.appendChild(newCell);
@@ -82,10 +87,11 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
 
   if (sourceTableSelector === '.A6es') {
     applyMemoryGame(swappedTable);
+    window.a6esCurrentTable = sourceTable;
   }
 
   btn.addEventListener('click', () => {
-    const isDefault = swapDiv.style.display === 'none';
+    const isDefault = window.getComputedStyle(swapDiv).display === 'none';
 
     if (isDefault) {
       originalDiv.style.display = 'none';
@@ -94,6 +100,7 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
 
       if (sourceTableSelector === '.A6es') {
         syncMemoryGameState(swapDiv.querySelector('.A6es'));
+        window.a6esCurrentTable = swapDiv.querySelector('.A6es');
       }
     } else {
       originalDiv.style.display = 'block';
@@ -102,6 +109,7 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
 
       if (sourceTableSelector === '.A6es') {
         syncMemoryGameState(originalDiv.querySelector('.A6es'));
+        window.a6esCurrentTable = originalDiv.querySelector('.A6es');
       }
     }
   });
@@ -110,7 +118,9 @@ function setupTableToggle(sourceTableSelector, originalDivId, swapDivId, buttonI
 function syncMemoryGameState(tableElement) {
   if (!tableElement || !window.a6esMemoryState) return;
 
-  const cells = Array.from(tableElement.querySelectorAll('tbody td'));
+  const cells = Array.from(tableElement.rows).flatMap((row) =>
+    Array.from(row.cells).filter((cell) => cell.tagName === 'TD')
+  );
 
   // Make sure ALL cells have data attributes set up
   cells.forEach((td) => {

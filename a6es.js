@@ -2,6 +2,31 @@
 
 window.a6esMemoryState = { allHidden: false, tableCells: null };
 
+function getA6esDataCells(tableElement) {
+  if (!tableElement) return [];
+
+  return Array.from(tableElement.rows).flatMap((row) =>
+    Array.from(row.cells).filter((cell) => cell.tagName === 'TD')
+  );
+}
+
+function getVisibleA6esTable() {
+  const containers = [
+    document.getElementById('A6es-original'),
+    document.getElementById('A6es-swap')
+  ];
+
+  const visibleContainer = containers.find((container) => {
+    if (!container) return false;
+    const style = window.getComputedStyle(container);
+    return style.display !== 'none' && container.getClientRects().length > 0;
+  });
+
+  return visibleContainer
+    ? visibleContainer.querySelector('.A6es')
+    : null;
+}
+
 function updateA6esButton() {
   const btn = document.getElementById('toggleAllBtn');
   if (btn) {
@@ -10,17 +35,11 @@ function updateA6esButton() {
 }
 
 function toggleA6esMemory() {
-  const originalDiv = document.getElementById('A6es-original');
-  const swapDiv = document.getElementById('A6es-swap');
-
-  const visibleTable =
-    originalDiv.style.display !== 'none'
-      ? originalDiv.querySelector('.A6es')
-      : swapDiv.querySelector('.A6es');
+  const visibleTable = getVisibleA6esTable();
 
   if (!visibleTable) return;
 
-  const cells = Array.from(visibleTable.querySelectorAll('tbody td'));
+  const cells = getA6esDataCells(visibleTable);
 
   if (window.a6esMemoryState.allHidden) {
     cells.forEach((td) => {
@@ -48,10 +67,28 @@ function toggleA6esMemory() {
   updateA6esButton();
 }
 
+function bindA6esMemoryButton() {
+  if (window.a6esMemoryButtonBound) return;
+
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('#toggleAllBtn')) {
+      toggleA6esMemory();
+    }
+  });
+
+  window.a6esMemoryButtonBound = true;
+  updateA6esButton();
+}
+
 function applyMemoryGame(tableElement) {
   if (!tableElement) return;
 
-  const cells = Array.from(tableElement.querySelectorAll('tbody td'));
+  if (tableElement.closest('#A6es-original')
+      && !window.a6esCurrentTable) {
+    window.a6esCurrentTable = tableElement;
+  }
+
+  const cells = getA6esDataCells(tableElement);
 
   cells.forEach((td) => {
     if (!td.dataset.original) {
@@ -70,17 +107,20 @@ function applyMemoryGame(tableElement) {
     });
   }
 
-  tableElement.addEventListener('click', (e) => {
-    const btn = e.target.closest('.mem-btn');
-    if (!btn) return;
+  if (!window.a6esMemoryClickBound) {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.mem-btn');
+      if (!btn) return;
 
-    const td = btn.closest('td');
-    if (!td || !td.dataset.original) return;
+      const td = btn.closest('td');
+      if (!td || !td.dataset.original) return;
 
-    td.innerHTML = td.dataset.original;
-    td.classList.remove('mem-hidden');
-    td.style.minWidth = '';
-  });
+      td.innerHTML = td.dataset.original;
+      td.classList.remove('mem-hidden');
+      td.style.minWidth = '';
+    });
+    window.a6esMemoryClickBound = true;
+  }
 
   const style = document.createElement('style');
   style.innerHTML = `
@@ -119,6 +159,15 @@ function applyMemoryGame(tableElement) {
       }
 
       .A6es td img { max-width: 100%; height: auto; display: block; }
+
+      #A6es-swap .A6es th,
+      #A6es-swap .A6es td {
+        font-size: 1em;
+      }
+
+      #A6es-swap .A6es [data-source-row="0"] {
+        font-size: 2em;
+      }
     `;
   if (!document.head.querySelector('style[data-memory]')) {
     style.setAttribute('data-memory', 'true');
@@ -128,14 +177,17 @@ function applyMemoryGame(tableElement) {
   updateA6esButton();
 }
 
+bindA6esMemoryButton();
+
 document.addEventListener('DOMContentLoaded', () => {
   const originalTable = document.querySelector('#A6es-original .A6es');
   if (originalTable) {
     applyMemoryGame(originalTable);
+    window.a6esCurrentTable = originalTable;
   }
 
   const toggleAllBtn = document.getElementById('toggleAllBtn');
-  if (toggleAllBtn && !toggleAllBtn.hasMemoryListener) {
+  if (toggleAllBtn && !toggleAllBtn.hasMemoryListener && !window.a6esMemoryButtonBound) {
     toggleAllBtn.addEventListener('click', toggleA6esMemory);
     toggleAllBtn.hasMemoryListener = true;
   }

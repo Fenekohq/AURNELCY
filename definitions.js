@@ -864,10 +864,9 @@ document.addEventListener('DOMContentLoaded', function () {
   const container = document.getElementById('elzel-definitions');
   if (!container || !window.mountDictionarySelection) return;
   window.mountDictionarySelection(container, {
-    pair: {
-      terms: ['Domaines', 'elzel0lezle'],
-      className: 'definizer-2',
-      style: 'font-size: large;'
+    'elzel0lezle': {
+      className: 'definizer',
+      style: 'text-align: center; font-size: x-large;'
     }
   });
 });
